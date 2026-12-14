@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://c6rit3wecv8xw"]
+
+[ext_resource type="Script" uid="uid://dx73fwb423b4a" path="res://scripts/options.gd" id="1_3gl4r"]
+[ext_resource type="Shader" uid="uid://bp0u7ilrd0jnh" path="res://shaders/blur.gdshader" id="1_ekcj6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rf2x0"]
+shader = ExtResource("1_ekcj6")
+shader_parameter/blur = 2.0
+
+[node name="Options" type="CanvasLayer" unique_id=1655100594]
+process_mode = 3
+layer = 7
+script = ExtResource("1_3gl4r")
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=509976910]
+material = SubResource("ShaderMaterial_rf2x0")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1210513211]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -458.0
+offset_top = -258.0
+offset_right = 458.0
+offset_bottom = 258.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12156863, 0.0627451, 0.16470589, 0.49803922)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect" unique_id=232293906]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 133.0
+offset_top = 23.0
+offset_right = -133.0
+offset_bottom = -23.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="ColorRect/VBoxContainer" unique_id=1341523733]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "OPTIONS_OPTIONS"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="ColorRect/VBoxContainer" unique_id=421294844]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="ColorRect/VBoxContainer" unique_id=1023842023]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "OPTIONS_MASTER"
+horizontal_alignment = 1
+
+[node name="Master" type="HSlider" parent="ColorRect/VBoxContainer" unique_id=1181020870]
+layout_mode = 2
+max_value = 1.0
+step = 0.1
+value = 1.0
+
+[node name="Label3" type="Label" parent="ColorRect/VBoxContainer" unique_id=622848984]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "OPTIONS_MUSIC"
+horizontal_alignment = 1
+
+[node name="Music" type="HSlider" parent="ColorRect/VBoxContainer" unique_id=1211754056]
+layout_mode = 2
+max_value = 1.0
+step = 0.1
+value = 1.0
+
+[node name="Label4" type="Label" parent="ColorRect/VBoxContainer" unique_id=1352331901]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "OPTIONS_SFX"
+horizontal_alignment = 1
+
+[node name="SFX" type="HSlider" parent="ColorRect/VBoxContainer" unique_id=1623670753]
+layout_mode = 2
+max_value = 1.0
+step = 0.1
+value = 1.0
+
+[node name="HSeparator2" type="HSeparator" parent="ColorRect/VBoxContainer" unique_id=1300516929]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ColorRect/VBoxContainer" unique_id=219085179]
+layout_mode = 2
+alignment = 1
+
+[node name="Label5" type="Label" parent="ColorRect/VBoxContainer/HBoxContainer" unique_id=305018334]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "OPTIONS_FULLSCREEN"
+horizontal_alignment = 1
+
+[node name="FullScreen" type="CheckButton" parent="ColorRect/VBoxContainer/HBoxContainer" unique_id=1655768849]
+layout_mode = 2
+alignment = 1
+
+[node name="HSeparator4" type="HSeparator" parent="ColorRect/VBoxContainer" unique_id=1074829791]
+layout_mode = 2
+
+[node name="OptionButton" type="OptionButton" parent="ColorRect/VBoxContainer" unique_id=1806624758]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+flat = true
+alignment = 1
+selected = 0
+item_count = 2
+popup/item_0/text = "English"
+popup/item_0/id = 0
+popup/item_1/text = "Russian"
+popup/item_1/id = 1
+
+[node name="HSeparator3" type="HSeparator" parent="ColorRect/VBoxContainer" unique_id=456201613]
+layout_mode = 2
+
+[node name="Exit" type="Button" parent="ColorRect/VBoxContainer" unique_id=1223178257]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 25
+text = "OPTIONS_EXIT"
+flat = true
+
+[connection signal="value_changed" from="ColorRect/VBoxContainer/Master" to="." method="_on_master_value_changed"]
+[connection signal="value_changed" from="ColorRect/VBoxContainer/Music" to="." method="_on_music_value_changed"]
+[connection signal="value_changed" from="ColorRect/VBoxContainer/SFX" to="." method="_on_sfx_value_changed"]
+[connection signal="toggled" from="ColorRect/VBoxContainer/HBoxContainer/FullScreen" to="." method="_on_full_screen_toggled"]
+[connection signal="item_selected" from="ColorRect/VBoxContainer/OptionButton" to="." method="_on_option_button_item_selected"]
+[connection signal="pressed" from="ColorRect/VBoxContainer/Exit" to="." method="_on_exit_pressed"]

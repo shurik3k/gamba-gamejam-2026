@@ -1,0 +1,210 @@
+[gd_scene format=3 uid="uid://ch1k7lqcyk0oe"]
+
+[ext_resource type="Script" uid="uid://5h57wktnd6m2" path="res://scripts/microgames/microgame_code.gd" id="1_gcanl"]
+[ext_resource type="Texture2D" uid="uid://ccdky3t2en3fx" path="res://sprites/microgames/code/gmg26_code_bg.png" id="1_s3qqg"]
+[ext_resource type="FontFile" uid="uid://dil30q5u4wywe" path="res://sprites/microgames/gmg26_code_font.png" id="2_gcanl"]
+[ext_resource type="Texture2D" uid="uid://cp5pa304ab27o" path="res://sprites/microgames/code/gmg26_code_unlocked.png" id="4_phkl2"]
+[ext_resource type="AudioStream" uid="uid://3ksmqs8q2we2" path="res://music/microgames/microgame_phone.ogg" id="5_yjers"]
+[ext_resource type="Script" uid="uid://4aebgivsbk3o" path="res://scripts/music_speed_sync.gd" id="6_22p8j"]
+
+[node name="MicrogameCode" type="Node2D" unique_id=1708323881]
+script = ExtResource("1_gcanl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1297302846]
+texture = ExtResource("1_s3qqg")
+centered = false
+
+[node name="Label" type="Label" parent="." unique_id=1262853554]
+offset_left = 144.0
+offset_top = 275.0
+offset_right = 354.0
+offset_bottom = 312.0
+theme_override_fonts/font = ExtResource("2_gcanl")
+theme_override_font_sizes/font_size = 37
+text = "123456"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="." unique_id=2146517393]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 478.99997
+offset_top = 158.00002
+offset_right = 788.0613
+offset_bottom = 535.7916
+rotation = -0.14244859
+
+[node name="Label2" type="LineEdit" parent="Control" unique_id=1229162580]
+layout_mode = 0
+offset_left = 28.367743
+offset_top = 105.09172
+offset_right = 280.86084
+offset_bottom = 150.09174
+mouse_filter = 2
+mouse_default_cursor_shape = 0
+theme_override_fonts/font = ExtResource("2_gcanl")
+theme_override_font_sizes/font_size = 37
+alignment = 1
+max_length = 6
+context_menu_enabled = false
+emoji_menu_enabled = false
+shortcut_keys_enabled = false
+middle_mouse_paste_enabled = false
+selecting_enabled = false
+deselect_on_focus_loss_enabled = false
+drag_and_drop_selection_enabled = false
+flat = true
+
+[node name="GridContainer" type="GridContainer" parent="Control" unique_id=1976703110]
+layout_mode = 0
+offset_left = 39.087093
+offset_top = 157.1407
+offset_right = 269.0871
+offset_bottom = 349.1407
+columns = 3
+
+[node name="Button" type="Button" parent="Control/GridContainer" unique_id=953362146]
+custom_minimum_size = Vector2(74.385, 0)
+layout_mode = 2
+offset_transform_enabled = true
+mouse_default_cursor_shape = 2
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("2_gcanl")
+theme_override_font_sizes/font_size = 37
+text = "1"
+flat = true
+
+[node name="Button2" type="Button" parent="Control/GridContainer" unique_id=993909909]
+custom_minimum_size = Vector2(74.385, 0)
+layout_mode = 2
+offset_transform_enabled = true
+mouse_default_cursor_shape = 2
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("2_gcanl")
+theme_override_font_sizes/font_size = 37
+text = "2"
+flat = true
+
+[node name="Button3" type="Button" parent="Control/GridContainer" unique_id=98141806]
+custom_minimum_size = Vector2(74.385, 0)
+layout_mode = 2
+offset_transform_enabled = true
+mouse_default_cursor_shape = 2
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("2_gcanl")
+theme_override_font_sizes/font_size = 37
+text = "3"
+flat = true
+
+[node name="Button4" type="Button" parent="Control/GridContainer" unique_id=1613878207]
+custom_minimum_size = Vector2(74.385, 0)
+layout_mode = 2
+offset_transform_enabled = true
+mouse_default_cursor_shape = 2
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("2_gcanl")
+theme_override_font_sizes/font_size = 37
+text = "4"
+flat = true
+
+[node name="Button5" type="Button" parent="Control/GridContainer" unique_id=435960331]
+custom_minimum_size = Vector2(74.385, 0)
+layout_mode = 2
+offset_transform_enabled = true
+mouse_default_cursor_shape = 2
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("2_gcanl")
+theme_override_font_sizes/font_size = 37
+text = "5"
+flat = true
+
+[node name="Button6" type="Button" parent="Control/GridContainer" unique_id=1592768260]
+custom_minimum_size = Vector2(74.385, 0)
+layout_mode = 2
+offset_transform_enabled = true
+mouse_default_cursor_shape = 2
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("2_gcanl")
+theme_override_font_sizes/font_size = 37
+text = "6"
+flat = true
+
+[node name="Button7" type="Button" parent="Control/GridContainer" unique_id=1524456854]
+custom_minimum_size = Vector2(74.385, 0)
+layout_mode = 2
+offset_transform_enabled = true
+mouse_default_cursor_shape = 2
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("2_gcanl")
+theme_override_font_sizes/font_size = 37
+text = "7"
+flat = true
+
+[node name="Button8" type="Button" parent="Control/GridContainer" unique_id=187837616]
+custom_minimum_size = Vector2(74.385, 0)
+layout_mode = 2
+offset_transform_enabled = true
+mouse_default_cursor_shape = 2
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("2_gcanl")
+theme_override_font_sizes/font_size = 37
+text = "8"
+flat = true
+
+[node name="Button9" type="Button" parent="Control/GridContainer" unique_id=1792095386]
+custom_minimum_size = Vector2(74.385, 0)
+layout_mode = 2
+offset_transform_enabled = true
+mouse_default_cursor_shape = 2
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("2_gcanl")
+theme_override_font_sizes/font_size = 37
+text = "9"
+flat = true
+
+[node name="Button10" type="Button" parent="Control/GridContainer" unique_id=1432353535]
+custom_minimum_size = Vector2(74.385, 0)
+layout_mode = 2
+offset_transform_enabled = true
+mouse_default_cursor_shape = 2
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("2_gcanl")
+theme_override_font_sizes/font_size = 37
+text = "n"
+flat = true
+
+[node name="Button11" type="Button" parent="Control/GridContainer" unique_id=1987863191]
+custom_minimum_size = Vector2(74.385, 0)
+layout_mode = 2
+offset_transform_enabled = true
+mouse_default_cursor_shape = 2
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("2_gcanl")
+theme_override_font_sizes/font_size = 37
+text = "0"
+flat = true
+
+[node name="Button12" type="Button" parent="Control/GridContainer" unique_id=1362382698]
+custom_minimum_size = Vector2(74.385, 0)
+layout_mode = 2
+offset_transform_enabled = true
+mouse_default_cursor_shape = 2
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("2_gcanl")
+theme_override_font_sizes/font_size = 37
+text = "y"
+flat = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=778078123]
+visible = false
+position = Vector2(659, 323)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("4_phkl2")
+offset = Vector2(0.5, 0.5)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1976993226]
+stream = ExtResource("5_yjers")
+autoplay = true
+bus = &"MicrogameMusic"
+parameters/looping = true
+script = ExtResource("6_22p8j")

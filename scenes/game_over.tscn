@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://bkk11b4w6r2fd"]
+
+[ext_resource type="Script" uid="uid://chbllt3aely50" path="res://scripts/game_over.gd" id="1_xeevv"]
+[ext_resource type="AudioStream" uid="uid://dguxwk4h2jq4b" path="res://sounds/its_just_a_sad_chord.ogg" id="2_wqhvx"]
+
+[node name="GameOver" type="Control" unique_id=1068962191]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xeevv")
+target = "res://scenes/main.tscn"
+
+[node name="Label" type="Label" parent="." unique_id=1524854313]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.5
+offset_top = -11.5
+offset_right = 50.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 27
+text = "your're loose"
+
+[node name="Button" type="Button" parent="." unique_id=1532576282]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -42.0
+offset_top = 148.0
+offset_right = 42.0
+offset_bottom = 179.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 26
+text = "try again?"
+flat = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1902757512]
+stream = ExtResource("2_wqhvx")
+autoplay = true
+bus = &"SFX"

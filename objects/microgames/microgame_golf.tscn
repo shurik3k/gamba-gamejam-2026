@@ -1,0 +1,249 @@
+[gd_scene format=3 uid="uid://qg8582caecls"]
+
+[ext_resource type="Shader" uid="uid://c32baqvo6t65h" path="res://shaders/checkboard.gdshader" id="2_bxb7f"]
+[ext_resource type="Script" uid="uid://b5e85wyqw7cgl" path="res://scripts/microgames/microgame_golf.gd" id="2_xvab2"]
+[ext_resource type="Texture2D" uid="uid://cq0cq5lf1sf23" path="res://sprites/microgames/golf/gmg26_golf_ball.png" id="3_nq5jc"]
+[ext_resource type="AudioStream" uid="uid://bj7vk6grfj3c1" path="res://music/PLACEHOLDERS/mus_golfin.mp3" id="4_bxb7f"]
+[ext_resource type="Script" uid="uid://4aebgivsbk3o" path="res://scripts/music_speed_sync.gd" id="5_xvab2"]
+[ext_resource type="Texture2D" uid="uid://478ps4urenke" path="res://sprites/microgames/golf/gmg26_golf_dirt.png" id="6_ir5ao"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rf2x0"]
+shader = ExtResource("2_bxb7f")
+shader_parameter/size = 100.0
+shader_parameter/color1 = Color(0.9882353, 0.9372549, 0.5529412, 1)
+shader_parameter/color2 = Color(1, 0.72156864, 0.4745098, 1)
+shader_parameter/speed = 0.50000002375
+shader_parameter/direction_x = 1.0
+shader_parameter/direction_y = 1.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_bxb7f"]
+bounce = 0.4
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rf2x0"]
+radius = 45.01111
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rf2x0"]
+size = Vector2(562.5, 62)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_58c5y"]
+size = Vector2(1224, 62)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nq5jc"]
+size = Vector2(372, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ir5ao"]
+size = Vector2(110, 297)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n6f0t"]
+size = Vector2(110, 490.03265)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a86t5"]
+size = Vector2(232, 582.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h16pq"]
+size = Vector2(136, 114)
+
+[node name="Node2D" type="Node2D" unique_id=2087029828]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1442260402]
+material = SubResource("ShaderMaterial_rf2x0")
+offset_left = -29.0
+offset_top = -39.0
+offset_right = 1054.0
+offset_bottom = 684.0
+mouse_filter = 2
+
+[node name="CharacterBody2D" type="RigidBody2D" parent="." unique_id=246992594]
+position = Vector2(334, 465)
+input_pickable = true
+physics_material_override = SubResource("PhysicsMaterial_bxb7f")
+script = ExtResource("2_xvab2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1633598814]
+shape = SubResource("CircleShape2D_rf2x0")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=97273603]
+texture = ExtResource("3_nq5jc")
+
+[node name="Line2D" type="Line2D" parent="CharacterBody2D" unique_id=2109500323]
+z_index = 1
+points = PackedVector2Array(0, 0, 0, 0)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=827213924]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1346991630]
+position = Vector2(276.75, 555)
+shape = SubResource("RectangleShape2D_rf2x0")
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="StaticBody2D" unique_id=360646112]
+position = Vector2(628, 616)
+shape = SubResource("RectangleShape2D_rf2x0")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="StaticBody2D" unique_id=1965224250]
+position = Vector2(958, 555)
+shape = SubResource("RectangleShape2D_rf2x0")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D" unique_id=1647566566]
+position = Vector2(528, 9)
+shape = SubResource("RectangleShape2D_58c5y")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1843368839]
+position = Vector2(457, 253)
+shape = SubResource("RectangleShape2D_nq5jc")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=24274262]
+position = Vector2(466, 378.5)
+shape = SubResource("RectangleShape2D_ir5ao")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="StaticBody2D" unique_id=1166464130]
+position = Vector2(1081, 451.00003)
+rotation = 0.7853982
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_n6f0t")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1845920585]
+position = Vector2(-82, 284.25)
+shape = SubResource("RectangleShape2D_a86t5")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=1556972080]
+position = Vector2(1109, 279)
+shape = SubResource("RectangleShape2D_a86t5")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=769041518]
+stream = ExtResource("4_bxb7f")
+pitch_scale = 1.4
+autoplay = true
+bus = &"MicrogameMusic"
+parameters/looping = true
+script = ExtResource("5_xvab2")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1091174487]
+position = Vector2(553, 570)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=609181987]
+position = Vector2(58, 47)
+shape = SubResource("RectangleShape2D_h16pq")
+debug_color = Color(0.9544653, 1.92523e-06, 0.5508011, 0.41960785)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=542300776]
+offset_left = -44.0
+offset_top = -119.0
+offset_right = 1264.0
+offset_bottom = 44.0
+texture = ExtResource("6_ir5ao")
+patch_margin_left = 28
+patch_margin_top = 31
+patch_margin_right = 46
+patch_margin_bottom = 48
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="NinePatchRect4" type="NinePatchRect" parent="." unique_id=48795500]
+offset_left = 395.0
+offset_top = 231.0
+offset_right = 530.0
+offset_bottom = 534.0
+texture = ExtResource("6_ir5ao")
+patch_margin_left = 28
+patch_margin_top = 31
+patch_margin_right = 46
+patch_margin_bottom = 48
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="NinePatchRect7" type="NinePatchRect" parent="." unique_id=1805459923]
+offset_left = 910.0
+offset_top = 528.0
+offset_right = 1045.0
+offset_bottom = 844.0
+rotation = -0.7853982
+texture = ExtResource("6_ir5ao")
+patch_margin_left = 28
+patch_margin_top = 31
+patch_margin_right = 46
+patch_margin_bottom = 48
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="NinePatchRect3" type="NinePatchRect" parent="." unique_id=493336033]
+offset_left = 258.0
+offset_top = 195.0
+offset_right = 652.0
+offset_bottom = 302.0
+texture = ExtResource("6_ir5ao")
+patch_margin_left = 28
+patch_margin_top = 31
+patch_margin_right = 46
+patch_margin_bottom = 48
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="NinePatchRect9" type="NinePatchRect" parent="." unique_id=1890216274]
+offset_left = 1013.0
+offset_top = 829.1996
+offset_right = 1676.0
+offset_bottom = 1074.3992
+rotation = -3.1415927
+texture = ExtResource("6_ir5ao")
+patch_margin_left = 28
+patch_margin_top = 31
+patch_margin_right = 46
+patch_margin_bottom = 48
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="NinePatchRect6" type="NinePatchRect" parent="." unique_id=1001014889]
+offset_left = 663.0
+offset_top = 513.0
+offset_right = 1326.0
+offset_bottom = 776.0
+texture = ExtResource("6_ir5ao")
+patch_margin_left = 28
+patch_margin_top = 31
+patch_margin_right = 46
+patch_margin_bottom = 48
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="NinePatchRect8" type="NinePatchRect" parent="." unique_id=2044259975]
+offset_left = -44.0
+offset_top = 513.0
+offset_right = 568.0
+offset_bottom = 776.0
+texture = ExtResource("6_ir5ao")
+patch_margin_left = 28
+patch_margin_top = 31
+patch_margin_right = 46
+patch_margin_bottom = 48
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="NinePatchRect2" type="NinePatchRect" parent="." unique_id=909037376]
+offset_left = 978.0
+offset_top = -52.0
+offset_right = 1590.0
+offset_bottom = 727.0
+texture = ExtResource("6_ir5ao")
+patch_margin_left = 28
+patch_margin_top = 31
+patch_margin_right = 46
+patch_margin_bottom = 48
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="NinePatchRect5" type="NinePatchRect" parent="." unique_id=1522776010]
+offset_left = -567.0
+offset_top = -52.0
+offset_right = 45.0
+offset_bottom = 727.0
+texture = ExtResource("6_ir5ao")
+patch_margin_left = 28
+patch_margin_top = 31
+patch_margin_right = 46
+patch_margin_bottom = 48
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[connection signal="body_entered" from="Area2D" to="CharacterBody2D" method="_on_area_2d_body_entered"]

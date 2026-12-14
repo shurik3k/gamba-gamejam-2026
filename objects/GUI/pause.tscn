@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://ckeawgiijoagy"]
+
+[ext_resource type="Script" uid="uid://c74fsdc5lrns1" path="res://scripts/pause.gd" id="1_qoqwc"]
+[ext_resource type="Shader" uid="uid://c32baqvo6t65h" path="res://shaders/checkboard.gdshader" id="1_xlw4m"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rf2x0"]
+shader = ExtResource("1_xlw4m")
+shader_parameter/size = 45.4830021129425
+shader_parameter/color1 = Color(0.2901961, 0.1882353, 0.32156864, 1)
+shader_parameter/color2 = Color(0.22352941, 0.03529412, 0.2784314, 1)
+shader_parameter/speed = 0.50000002375
+shader_parameter/direction_x = 4.7499999933364734e-08
+shader_parameter/direction_y = 1.0
+
+[node name="Pause" type="CanvasLayer" unique_id=455022176]
+process_mode = 3
+layer = 5
+script = ExtResource("1_qoqwc")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1952200744]
+material = SubResource("ShaderMaterial_rf2x0")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1998994352]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -212.0
+offset_top = -121.0
+offset_right = 212.0
+offset_bottom = 121.0
+grow_horizontal = 2
+grow_vertical = 2
+accessibility_region = true
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=449180929]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "PAUSE_PAUSE"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=1750851046]
+layout_mode = 2
+theme_override_constants/separation = 31
+
+[node name="Resume" type="Button" parent="VBoxContainer" unique_id=247971285]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 25
+text = "PAUSE_RESUME"
+flat = true
+
+[node name="Options" type="Button" parent="VBoxContainer" unique_id=1717393552]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 25
+text = "PAUSE_OPTIONS"
+flat = true
+
+[node name="Exit" type="Button" parent="VBoxContainer" unique_id=1305166687]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 25
+text = "PAUSE_QUIT"
+flat = true
+
+[node name="Label" type="Label" parent="." unique_id=936767006]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -8.0
+offset_right = 20.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 119
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="Label" unique_id=1259790835]
+wait_time = 0.8
+one_shot = true
+
+[connection signal="pressed" from="VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="VBoxContainer/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="VBoxContainer/Exit" to="." method="_on_exit_pressed"]

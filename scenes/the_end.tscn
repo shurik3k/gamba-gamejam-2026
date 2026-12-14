@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bxfarpd3d7oc"]
+
+[ext_resource type="AudioStream" uid="uid://dguxwk4h2jq4b" path="res://sounds/its_just_a_sad_chord.ogg" id="1_a842l"]
+
+[node name="TheEnd" type="Control" unique_id=436430483]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="." unique_id=1770226886]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -56.0
+offset_top = -8.0
+offset_right = 56.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "the end"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=951572066]
+stream = ExtResource("1_a842l")
+autoplay = true
+bus = &"SFX"

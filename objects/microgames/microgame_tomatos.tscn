@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://cai6bj5821jf5"]
+
+[ext_resource type="Texture2D" uid="uid://haigflbr70ah" path="res://sprites/microgames/tomatos/gmg26_tomatos_light.png" id="1_n68r8"]
+[ext_resource type="Script" uid="uid://hxn32pwsla1l" path="res://scripts/microgames/microgame_tomatos.gd" id="2_bldrk"]
+[ext_resource type="Texture2D" uid="uid://dswponapx2kpx" path="res://sprites/microgames/tomatos/gmg26_tomatos_nerd.png" id="2_jnslv"]
+[ext_resource type="AudioStream" uid="uid://bsnlmvbgb5j0w" path="res://sounds/audience-laughing.mp3" id="4_bldrk"]
+[ext_resource type="AudioStream" uid="uid://pl3hg4x6a6jn" path="res://music/microgames/microgame_turd.ogg" id="5_bldrk"]
+[ext_resource type="Script" uid="uid://4aebgivsbk3o" path="res://scripts/music_speed_sync.gd" id="6_bhc35"]
+[ext_resource type="AudioStream" uid="uid://bisebenkov453" path="res://sounds/freesound_community-boo-6377.mp3" id="6_cqvqo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h16pq"]
+size = Vector2(182, 225)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhc35"]
+atlas = ExtResource("2_jnslv")
+region = Rect2(0, 0, 301, 290)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8vm0r"]
+atlas = ExtResource("2_jnslv")
+region = Rect2(301, 0, 301, 290)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uc5nv"]
+atlas = ExtResource("2_jnslv")
+region = Rect2(602, 0, 301, 290)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rf2x0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bhc35")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8vm0r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uc5nv")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_rf2x0"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_n68r8"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jnslv"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bldrk"]
+
+[node name="MicrogameTomatos" type="Node2D" unique_id=1840885362]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1721905247]
+color = Color(0.17641911, 0.17641908, 0.17641908, 1)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=545659971]
+z_index = -2
+offset_right = 1136.0
+offset_bottom = 791.0
+color = Color(0.12156863, 0.0627451, 0.16470589, 1)
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1360884386]
+position = Vector2(459, 317)
+texture = ExtResource("1_n68r8")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1454634491]
+position = Vector2(463, 310)
+motion_mode = 1
+script = ExtResource("2_bldrk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=229054361]
+position = Vector2(0, 18.5)
+shape = SubResource("RectangleShape2D_h16pq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1890088858]
+sprite_frames = SubResource("SpriteFrames_rf2x0")
+animation = &"walk"
+
+[node name="Timer" type="Timer" parent="CharacterBody2D" unique_id=2035378767]
+autostart = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CharacterBody2D" unique_id=335555815]
+stream = ExtResource("4_bldrk")
+bus = &"SFX"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1683862869]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1188295421]
+shape = SubResource("WorldBoundaryShape2D_rf2x0")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=749458129]
+shape = SubResource("WorldBoundaryShape2D_n68r8")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1411509179]
+position = Vector2(1062, 0)
+shape = SubResource("WorldBoundaryShape2D_jnslv")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1081376480]
+position = Vector2(1062, 690)
+shape = SubResource("WorldBoundaryShape2D_bldrk")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=230405062]
+stream = ExtResource("5_bldrk")
+volume_db = -5.279
+pitch_scale = 0.47
+autoplay = true
+bus = &"MicrogameMusic"
+script = ExtResource("6_bhc35")
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=287154935]
+stream = ExtResource("6_cqvqo")
+volume_db = -6.36
+pitch_scale = 1.32
+autoplay = true
+bus = &"SFX"
+
+[connection signal="timeout" from="CharacterBody2D/Timer" to="CharacterBody2D" method="tomato"]

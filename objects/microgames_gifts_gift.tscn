@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://v5rnbtc3x1yu"]
+
+[ext_resource type="Script" uid="uid://cdno7dpq2q33h" path="res://scripts/microgames/microgames_gifts_gift.gd" id="1_5w2v7"]
+[ext_resource type="Texture2D" uid="uid://7yxjp4c7r8ts" path="res://sprites/microgames/gifts/gmg26_gifts_gift.png" id="1_vadx4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yryre"]
+size = Vector2(104, 102)
+
+[node name="Gift" type="Area2D" unique_id=692689704]
+script = ExtResource("1_5w2v7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=303110457]
+shape = SubResource("RectangleShape2D_yryre")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=559448751]
+position = Vector2(-2, -23)
+texture = ExtResource("1_vadx4")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

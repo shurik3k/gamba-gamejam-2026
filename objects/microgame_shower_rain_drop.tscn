@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://boxlamvdfkej6"]
+
+[ext_resource type="Script" uid="uid://cp7fx5a3aw73y" path="res://scripts/microgames/microgame_shower_raindrop.gd" id="1_6li3n"]
+[ext_resource type="Texture2D" uid="uid://dpuvjf1ydqm1v" path="res://sprites/microgames/shower/raindrop.png" id="2_gu7or"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ffu2s"]
+size = Vector2(20, 54)
+
+[node name="RainDrop" type="Area2D" unique_id=1946193546]
+script = ExtResource("1_6li3n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=705493245]
+shape = SubResource("RectangleShape2D_ffu2s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=27780335]
+texture = ExtResource("2_gu7or")

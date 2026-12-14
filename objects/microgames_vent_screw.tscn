@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://7hiqmbkkx4na"]
+
+[ext_resource type="Script" uid="uid://imssn11fw2cc" path="res://scripts/microgames/microgames_vent_screw.gd" id="1_7r06j"]
+[ext_resource type="Texture2D" uid="uid://crsp3dxmp28fk" path="res://sprites/microgames/vent/gmg26_vent_screw.png" id="1_w2r1f"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kjrif"]
+size = Vector2(46, 42)
+
+[node name="Screw" type="PinJoint2D" unique_id=1919988823]
+node_a = NodePath("../RigidBody2D")
+node_b = NodePath("../StaticBody2D")
+script = ExtResource("1_7r06j")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=378943095]
+texture = ExtResource("1_w2r1f")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=419879589]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1691183181]
+shape = SubResource("RectangleShape2D_kjrif")
+
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

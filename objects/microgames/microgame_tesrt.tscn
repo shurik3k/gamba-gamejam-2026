@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://c8w012ng6d6b2"]
+
+[ext_resource type="Script" uid="uid://b8cc64g1jijqs" path="res://scripts/microgames/microgame_tesrt.gd" id="1_6ct2r"]
+[ext_resource type="Texture2D" uid="uid://brlj86mxduun4" path="res://misc/john_godot.svg" id="3_giohj"]
+[ext_resource type="AudioStream" uid="uid://pl3hg4x6a6jn" path="res://music/microgames/microgame_turd.ogg" id="3_jd05x"]
+[ext_resource type="Script" uid="uid://4aebgivsbk3o" path="res://scripts/music_speed_sync.gd" id="6_l60lr"]
+
+[node name="Node2D" type="Node2D" unique_id=862653237]
+script = ExtResource("1_6ct2r")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=723373587]
+position = Vector2(2172, 1589)
+scale = Vector2(39.414066, 29.328125)
+texture = ExtResource("3_giohj")
+
+[node name="Label" type="Label" parent="." unique_id=587205639]
+offset_left = 41.0
+offset_top = 20.0
+offset_right = 170.0
+offset_bottom = 43.0
+scale = Vector2(2.8009875, 5.315726)
+text = "MICROGAME_BUTTON_TITLE"
+
+[node name="Button" type="Button" parent="." unique_id=42315330]
+offset_left = 344.00003
+offset_top = 349.0
+offset_right = 512.0
+offset_bottom = 380.0
+scale = Vector2(2.335305, 2.216269)
+text = "MICROGAME_BUTTON_BUTTON"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=643546026]
+stream = ExtResource("3_jd05x")
+autoplay = true
+bus = &"MicrogameMusic"
+script = ExtResource("6_l60lr")

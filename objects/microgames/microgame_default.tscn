@@ -1,0 +1,202 @@
+[gd_scene format=3 uid="uid://b3nxkx2bhj8w6"]
+
+[ext_resource type="Script" uid="uid://diixtqvc2gh85" path="res://scripts/microgame_scene.gd" id="1_ha0yc"]
+[ext_resource type="Shader" uid="uid://bp0u7ilrd0jnh" path="res://shaders/blur.gdshader" id="2_ytujn"]
+[ext_resource type="Texture2D" uid="uid://b8lhq3fxh7dvk" path="res://sprites/gmg26_timer_under.png" id="3_y04np"]
+[ext_resource type="Texture2D" uid="uid://dmwc5lyq07eh1" path="res://sprites/gmg26_timer_progress.png" id="4_hq8le"]
+[ext_resource type="Texture2D" uid="uid://dtsuomeied50k" path="res://sprites/gmg26_timer_icon.png" id="5_171f1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dnoon"]
+shader = ExtResource("2_ytujn")
+shader_parameter/blur = 2.0
+
+[sub_resource type="Animation" id="Animation_25q3o"]
+resource_name = "Popup"
+length = 0.3
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/blur")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 3.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewportContainer:offset_transform_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(0.46651652, 1),
+"update": 0,
+"values": [Vector2(0.2, 0), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SubViewportContainer:offset_transform_position_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(0.25881627, 1),
+"update": 0,
+"values": [Vector2(0, 0.4), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_6ct2r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/blur")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewportContainer:offset_transform_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SubViewportContainer:offset_transform_position_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_giohj"]
+_data = {
+&"Popup": SubResource("Animation_25q3o"),
+&"RESET": SubResource("Animation_6ct2r")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mq4c0"]
+atlas = ExtResource("5_171f1")
+region = Rect2(0, 0, 92, 126)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ynqv6"]
+atlas = ExtResource("5_171f1")
+region = Rect2(92, 0, 92, 126)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hhued"]
+atlas = ExtResource("5_171f1")
+region = Rect2(184, 0, 92, 126)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_55qfe"]
+atlas = ExtResource("5_171f1")
+region = Rect2(276, 0, 92, 126)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rf2x0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mq4c0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ynqv6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hhued")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_55qfe")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=666660284]
+layer = 2
+script = ExtResource("1_ha0yc")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=492268708]
+material = SubResource("ShaderMaterial_dnoon")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1631744005]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -510.0
+offset_top = -330.0
+offset_right = 510.0
+offset_bottom = 330.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+mouse_target = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=431226242]
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+physics_object_picking = true
+size = Vector2i(1020, 660)
+render_target_update_mode = 4
+
+[node name="Timer" type="Timer" parent="." unique_id=97406662]
+wait_time = 100.0
+one_shot = true
+autostart = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=676021660]
+libraries/ = SubResource("AnimationLibrary_giohj")
+autoplay = &"Popup"
+speed_scale = 1.3
+
+[node name="ProgressBar" type="TextureProgressBar" parent="." unique_id=400902045]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -510.0
+offset_top = -141.0
+offset_right = 510.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-20, 0)
+mouse_filter = 2
+max_value = 3.0
+step = 0.001
+value = 3.0
+texture_under = ExtResource("3_y04np")
+texture_progress = ExtResource("4_hq8le")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="ProgressBar" unique_id=604426199]
+position = Vector2(47, 12)
+sprite_frames = SubResource("SpriteFrames_rf2x0")
+centered = false

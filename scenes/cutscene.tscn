@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://dabbc5xbaookj"]
+
+[ext_resource type="Script" uid="uid://dj1cwkr0hhwf7" path="res://scripts/cutscene_controller.gd" id="1_a320b"]
+[ext_resource type="Texture2D" uid="uid://ds1xrrg6677gg" path="res://sprites/cutscene/gmg26_cutscene2.png" id="1_ignbn"]
+[ext_resource type="Script" uid="uid://cu8imj10ff74x" path="res://scripts/cutscene_frame.gd" id="2_2bm7f"]
+[ext_resource type="Texture2D" uid="uid://biq6w08d2l6r1" path="res://sprites/cutscene/gmg26_cutscene3.png" id="4_bb0yx"]
+[ext_resource type="Texture2D" uid="uid://d27fo7bbmm76o" path="res://sprites/cutscene/gmg26_cutscene4.png" id="5_3ptll"]
+[ext_resource type="AudioStream" uid="uid://cpinchvtdabgo" path="res://music/gmg26_cutscene.ogg" id="7_3ptll"]
+[ext_resource type="AudioStream" uid="uid://c3t0ew45edtl6" path="res://sounds/click (1).wav" id="8_d18fx"]
+
+[sub_resource type="Resource" id="Resource_0sipp"]
+script = ExtResource("2_2bm7f")
+line = "CUTSCENE_1_1"
+pic = ExtResource("1_ignbn")
+metadata/_custom_type_script = "uid://cu8imj10ff74x"
+
+[sub_resource type="Resource" id="Resource_fs8wb"]
+script = ExtResource("2_2bm7f")
+line = "CUTSCENE_1_2"
+pic = ExtResource("4_bb0yx")
+metadata/_custom_type_script = "uid://cu8imj10ff74x"
+
+[sub_resource type="Resource" id="Resource_bb0yx"]
+script = ExtResource("2_2bm7f")
+line = "CUTSCENE_1_3"
+pic = ExtResource("5_3ptll")
+metadata/_custom_type_script = "uid://cu8imj10ff74x"
+
+[node name="Control" type="Control" unique_id=481477615]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_a320b")
+cutscene = Array[ExtResource("2_2bm7f")]([SubResource("Resource_0sipp"), SubResource("Resource_fs8wb"), SubResource("Resource_bb0yx")])
+target_scene = "res://scenes/main.tscn"
+
+[node name="ColorRect" type="TextureRect" parent="." unique_id=986106307]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -271.0
+offset_top = -178.0
+offset_right = 279.0
+offset_bottom = 172.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ignbn")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1820575331]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -304.0
+offset_top = -130.0
+offset_right = 304.0
+offset_bottom = -35.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/normal_font_size = 21
+bbcode_enabled = true
+text = "oh, what a nice gamer night!"
+horizontal_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=864442529]
+stream = ExtResource("7_3ptll")
+pitch_scale = 1.1
+autoplay = true
+bus = &"Music"
+parameters/looping = true
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=1325987984]
+stream = ExtResource("8_d18fx")
+autoplay = true
+bus = &"SFX"
+
+[node name="Timer" type="Timer" parent="." unique_id=1549209290]
+wait_time = 0.025
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

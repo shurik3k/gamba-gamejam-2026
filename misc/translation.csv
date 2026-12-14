@@ -1,0 +1,53 @@
+hi,en,ru
+MENU_WARNING,"[shake]WARNING!![/shake]
+This game may contain flashing lights, so be careful if you are photosensitive...
+
+Made for MFG Gambler's Jam in 8 days
+
+Press spacebar to continue","[shake]ВНИМАНИЕ!![/shake]
+Эта игра может содержать мигание, так что аккуратней если вы светочувствительный…
+
+Сделано для MFG Gambler's Jam за 8 дней
+
+Жми пробел чтобы продолжить"
+CUTSCENE_1_1,"Oh, what a delightful gamer night!",Ох какая прекрасная геймерская ночь!
+CUTSCENE_1_2,Perfect night to stream some RETRO GAMES!,Чудесная ночь чтобы постримить РЕТРО ИГРЫ!
+CUTSCENE_1_3,*boop*,*тык*
+CUTSCENE_2_1,"Phew, that was quite RETRO may I say!!","Фух, это было довольно таки РЕТРО на мое мнение!!"
+CUTSCENE_2_2,"Now when the game is over, I gotta grab some gamer fuel…","Теперь, когда игра окончена, мне надо попить своего геймерского топлива…"
+CUTSCENE_2_3,WHAT!? I've ran out of my EPIC GAMER FUEL??,ЧТО!? Мои запасы геймерского топлива ЗАКОНЧИЛИСЬ??
+CUTSCENE_2_4,...oh no... don't tell me... delivery isn't working.…,...о нет… только не говорите… доставка не работает...
+CUTSCENE_2_5,I guess i need to g-... go.…,Похоже что мне прийдется п- пойти…
+CUTSCENE_2_6,...outside.,...на улицу.
+CUTSCENE_3_1,OH! phew... that was just a very bad dream... I really thought I was....outside.…,АА! фух… это просто был очень плохой сон… Реально поверил что я был….на улице….
+CUTSCENE_3_2,it's night again…,и снова ночь…
+CUTSCENE_3_3,i guess it's time for some retro games.…,похоже настало время для ретро игр…
+PAUSE_PAUSE,Pause,Пауза
+PAUSE_RESUME,Resume,Возобновить
+PAUSE_OPTIONS,Options,Опции
+PAUSE_QUIT,Quit,Выйти
+OPTIONS_OPTIONS,Options,Опции
+OPTIONS_MASTER,Master,Мастер
+OPTIONS_MUSIC,Music,Музыка
+OPTIONS_SFX,SFX,Звуки
+OPTIONS_FULLSCREEN,Fullscreen   ,Полный экран
+OPTIONS_EXIT,Exit,Выйти
+MICROGAME_BUTTON,PRESS THE BUTTON,НАЖМИ НА КНОПКУ
+MICROGAME_MIHCRAFT,MINE THE BLOCK!,ВСКОПАЙ БЛОК!
+MICROGAME_GOLF,GOLF!,ГОЛЬФ!
+MICROGAME_SKELETON,did you see that,ты это видел
+MICROGAME_GRASS,TOUCH SOME GRASS,ПОТРОГАЙ ТРАВЫ
+MICROGAME_CODE,UNLOCK THE PHONE,РАЗБЛОКИРУЙ МОБИЛУ
+MICROGAME_TOMATOS,AVOID TOMATOS!,ИЗБЕГАЙ ПОМИДОРОВ
+MICROGAME_SHOWER,GET TO THE OTHER SIDE!,ПЕРЕЙДИ ДОРОГУ!
+MICROGAME_VENT,UNSCREW THE VENT!,ОТКУПОРЬ ВЕНТИЛЯЦИЮ
+MICROGAME_PIZZA,MAKE A PIZZA!,СДЕЛАЙ ПИЦЦУ!
+MICROGAME_GIFTS,gift PEOPLE!,дари ЛЮДЕЙ!
+MICROGAME_SHOWER2,GET TO THE OTHER SIDE!!!,ПЕРЕЙДИ ДОРОГУ!!!
+MICROGAME_MIHCRAFT2,MINE THE BLOCK!!!!,ВСКОПАЙ БЛОК!!!!
+MICROGAME_GOLF2,GOOOOOOOLF!,ГООООООЛЬФ!
+MICROGAME_CIGAR,LIGHT THAT CIGAR!,ЗАЖГИ СИГАРУ!
+MICROGAME_BUTTON_TITLE,press the button,нажми на кнопку
+MICROGAME_BUTTON_TITLE_WIN,your winar!!,ты пабедил!!
+MICROGAME_BUTTON_BUTTON,the button,кнопка
+MICROGAME_SKELETON_TITLE,spacebar - take a pic,пробел - сфоткать

@@ -1,0 +1,199 @@
+[gd_scene format=3 uid="uid://dliuyq073w042"]
+
+[ext_resource type="Script" uid="uid://dyi1rm551rvd1" path="res://scripts/microgames/microgame_skeleton.gd" id="1_8x7nc"]
+[ext_resource type="Texture2D" uid="uid://cryvrvxwju5ey" path="res://sprites/microgames/gmg26_skeleton.png" id="1_n01fx"]
+[ext_resource type="AudioStream" uid="uid://cxjxpwno5dqml" path="res://sounds/skeleton-running-across-screen.mp3" id="3_hhuaa"]
+[ext_resource type="AudioStream" uid="uid://dmqsvturqe784" path="res://sounds/photo.wav" id="4_bsxcl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8x7nc"]
+atlas = ExtResource("1_n01fx")
+region = Rect2(1440, 0, 480, 226)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wyjeb"]
+atlas = ExtResource("1_n01fx")
+region = Rect2(0, 226, 480, 226)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hhuaa"]
+atlas = ExtResource("1_n01fx")
+region = Rect2(480, 226, 480, 226)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bsxcl"]
+atlas = ExtResource("1_n01fx")
+region = Rect2(960, 226, 480, 226)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ox6en"]
+atlas = ExtResource("1_n01fx")
+region = Rect2(1440, 226, 480, 226)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qnk83"]
+atlas = ExtResource("1_n01fx")
+region = Rect2(0, 452, 480, 226)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhpuf"]
+atlas = ExtResource("1_n01fx")
+region = Rect2(480, 452, 480, 226)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_px8k3"]
+atlas = ExtResource("1_n01fx")
+region = Rect2(960, 452, 480, 226)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_blwr8"]
+atlas = ExtResource("1_n01fx")
+region = Rect2(1440, 452, 480, 226)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tru0t"]
+atlas = ExtResource("1_n01fx")
+region = Rect2(0, 678, 480, 226)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cf51l"]
+atlas = ExtResource("1_n01fx")
+region = Rect2(480, 678, 480, 226)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7irdk"]
+atlas = ExtResource("1_n01fx")
+region = Rect2(960, 678, 480, 226)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p23ko"]
+atlas = ExtResource("1_n01fx")
+region = Rect2(1440, 678, 480, 226)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jfudm"]
+atlas = ExtResource("1_n01fx")
+region = Rect2(0, 904, 480, 226)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rf2x0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8x7nc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wyjeb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hhuaa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bsxcl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ox6en")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qnk83")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bhpuf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_px8k3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_blwr8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tru0t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cf51l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7irdk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p23ko")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jfudm")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"default",
+"speed": 20.0
+}]
+
+[sub_resource type="Animation" id="Animation_rs8lk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 16)]
+}
+
+[sub_resource type="Animation" id="Animation_44ecu"]
+resource_name = "new_animation"
+length = 1.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.5),
+"transitions": PackedFloat32Array(2.2973964, 4.756827, 1),
+"update": 0,
+"values": [Vector2(0, 16), Vector2(0, 16), Vector2(0, -46.445)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yx2ui"]
+_data = {
+&"RESET": SubResource("Animation_rs8lk"),
+&"new_animation": SubResource("Animation_44ecu")
+}
+
+[node name="MicrogameSkeleton" type="Node2D" unique_id=1541127489]
+script = ExtResource("1_8x7nc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1156761358]
+position = Vector2(537.99994, 353.99997)
+scale = Vector2(2.265487, 2.265487)
+sprite_frames = SubResource("SpriteFrames_rf2x0")
+frame = 15
+frame_progress = 1.0
+
+[node name="Label" type="Label" parent="." unique_id=1195752682]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 16.0
+offset_right = 1080.0
+offset_bottom = 56.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 29
+text = "MICROGAME_SKELETON_TITLE"
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Label" unique_id=934055839]
+libraries/ = SubResource("AnimationLibrary_yx2ui")
+autoplay = &"new_animation"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1052838452]
+offset_right = 1094.0
+offset_bottom = 723.0
+color = Color(1, 1, 1, 0)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=948977910]
+stream = ExtResource("3_hhuaa")
+volume_db = -9.503
+bus = &"SFX"
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=850406368]
+stream = ExtResource("4_bsxcl")
+bus = &"SFX"
+
+[node name="Timer" type="Timer" parent="." unique_id=784692730]
+one_shot = true

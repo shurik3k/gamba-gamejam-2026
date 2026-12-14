@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://mmel22o7ttml"]
+
+[ext_resource type="Script" uid="uid://dr4yg87ybg7v3" path="res://scripts/microgames/microgames_gifts_dude.gd" id="1_f0lgc"]
+[ext_resource type="Shader" uid="uid://csv7rekat8nft" path="res://shaders/hover.gdshader" id="1_jji8j"]
+[ext_resource type="Texture2D" uid="uid://kgwxp57m74w5" path="res://sprites/microgames/gifts/gmg26_gifts_dude2.png" id="2_1ta36"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h16pq"]
+size = Vector2(120, 114)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rf2x0"]
+shader = ExtResource("1_jji8j")
+shader_parameter/hover_spd = 5.0
+shader_parameter/time_spd = 20.0
+shader_parameter/offset = 0.0
+shader_parameter/horisontal = false
+
+[node name="Dude" type="Area2D" unique_id=532520684 groups=["dude"]]
+script = ExtResource("1_f0lgc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1216067244]
+shape = SubResource("RectangleShape2D_h16pq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1986627442]
+material = SubResource("ShaderMaterial_rf2x0")
+texture = ExtResource("2_1ta36")

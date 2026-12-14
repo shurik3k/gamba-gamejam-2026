@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://bi55t0edp2qyd"]
+
+[ext_resource type="Texture2D" uid="uid://byovcg8jelry7" path="res://sprites/microgames/vent/gmg26_vent_bg.png" id="1_a53i0"]
+[ext_resource type="Script" uid="uid://covapuwhnrpmw" path="res://scripts/microgames/microgame_vent.gd" id="1_wac11"]
+[ext_resource type="Texture2D" uid="uid://fb53njcgixru" path="res://sprites/microgames/vent/gmg26_vent_vent.png" id="2_wac11"]
+[ext_resource type="PackedScene" uid="uid://7hiqmbkkx4na" path="res://objects/microgames_vent_screw.tscn" id="3_a53i0"]
+[ext_resource type="AudioStream" uid="uid://cntqassbss41i" path="res://music/PLACEHOLDERS/placeholder.ogg" id="5_kx0u3"]
+[ext_resource type="Script" uid="uid://4aebgivsbk3o" path="res://scripts/music_speed_sync.gd" id="6_kx0u3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rf2x0"]
+size = Vector2(710, 374)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h16pq"]
+
+[node name="MicrogameVent" type="Node2D" unique_id=1151309136]
+script = ExtResource("1_wac11")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=954295820]
+texture = ExtResource("1_a53i0")
+centered = false
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=575549403]
+position = Vector2(509, 315)
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D" unique_id=757376556]
+texture = ExtResource("2_wac11")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1469812647]
+shape = SubResource("RectangleShape2D_rf2x0")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1090471599]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1795742148]
+shape = SubResource("RectangleShape2D_h16pq")
+
+[node name="Screws" type="Node2D" parent="." unique_id=1127279946]
+
+[node name="Screw" parent="Screws" unique_id=1919988823 instance=ExtResource("3_a53i0")]
+position = Vector2(184, 156)
+node_a = NodePath("../../RigidBody2D")
+node_b = NodePath("../../StaticBody2D")
+
+[node name="Screw2" parent="Screws" unique_id=1040088616 instance=ExtResource("3_a53i0")]
+position = Vector2(834, 156)
+node_a = NodePath("../../RigidBody2D")
+node_b = NodePath("../../StaticBody2D")
+
+[node name="Screw3" parent="Screws" unique_id=490522405 instance=ExtResource("3_a53i0")]
+position = Vector2(184, 474)
+node_a = NodePath("../../RigidBody2D")
+node_b = NodePath("../../StaticBody2D")
+
+[node name="Screw4" parent="Screws" unique_id=313612680 instance=ExtResource("3_a53i0")]
+position = Vector2(834, 474)
+node_a = NodePath("../../RigidBody2D")
+node_b = NodePath("../../StaticBody2D")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1393491050]
+stream = ExtResource("5_kx0u3")
+pitch_scale = 0.6
+autoplay = true
+bus = &"MicrogameMusic"
+script = ExtResource("6_kx0u3")

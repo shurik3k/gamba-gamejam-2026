@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://bolsjtqgvfmbh"]
+
+[ext_resource type="Script" uid="uid://dj1cwkr0hhwf7" path="res://scripts/cutscene_controller.gd" id="1_bum18"]
+[ext_resource type="Script" uid="uid://cu8imj10ff74x" path="res://scripts/cutscene_frame.gd" id="2_a03xv"]
+[ext_resource type="Texture2D" uid="uid://lmame2i1vcgn" path="res://sprites/cutscene/gmg26_cutscene5.png" id="3_ey1ab"]
+[ext_resource type="Texture2D" uid="uid://ds1xrrg6677gg" path="res://sprites/cutscene/gmg26_cutscene2.png" id="3_upo1j"]
+[ext_resource type="Texture2D" uid="uid://bcnfgkqps87f2" path="res://sprites/cutscene/gmg26_cutscene6.png" id="4_aq8qo"]
+[ext_resource type="Texture2D" uid="uid://36wtvcv88pbi" path="res://sprites/cutscene/gmg26_cutscene7.png" id="5_7ef4q"]
+[ext_resource type="Texture2D" uid="uid://bhcgpi21pftgo" path="res://sprites/cutscene/gmg26_cutscene8.png" id="6_ijsax"]
+[ext_resource type="AudioStream" uid="uid://cpinchvtdabgo" path="res://music/gmg26_cutscene.ogg" id="9_upo1j"]
+[ext_resource type="AudioStream" uid="uid://c3t0ew45edtl6" path="res://sounds/click (1).wav" id="10_ey1ab"]
+
+[sub_resource type="Resource" id="Resource_0sipp"]
+script = ExtResource("2_a03xv")
+line = "CUTSCENE_2_1"
+pic = ExtResource("3_ey1ab")
+metadata/_custom_type_script = "uid://cu8imj10ff74x"
+
+[sub_resource type="Resource" id="Resource_ltjgq"]
+script = ExtResource("2_a03xv")
+line = "CUTSCENE_2_2"
+pic = ExtResource("3_ey1ab")
+metadata/_custom_type_script = "uid://cu8imj10ff74x"
+
+[sub_resource type="Resource" id="Resource_y4x67"]
+script = ExtResource("2_a03xv")
+line = "CUTSCENE_2_3"
+pic = ExtResource("4_aq8qo")
+metadata/_custom_type_script = "uid://cu8imj10ff74x"
+
+[sub_resource type="Resource" id="Resource_k3mwq"]
+script = ExtResource("2_a03xv")
+line = "CUTSCENE_2_4"
+pic = ExtResource("5_7ef4q")
+metadata/_custom_type_script = "uid://cu8imj10ff74x"
+
+[sub_resource type="Resource" id="Resource_akybv"]
+script = ExtResource("2_a03xv")
+line = "CUTSCENE_2_5"
+pic = ExtResource("5_7ef4q")
+metadata/_custom_type_script = "uid://cu8imj10ff74x"
+
+[sub_resource type="Resource" id="Resource_he3by"]
+script = ExtResource("2_a03xv")
+line = "CUTSCENE_2_6"
+pic = ExtResource("6_ijsax")
+metadata/_custom_type_script = "uid://cu8imj10ff74x"
+
+[node name="Control" type="Control" unique_id=481477615]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bum18")
+cutscene = Array[ExtResource("2_a03xv")]([SubResource("Resource_0sipp"), SubResource("Resource_ltjgq"), SubResource("Resource_y4x67"), SubResource("Resource_k3mwq"), SubResource("Resource_akybv"), SubResource("Resource_he3by")])
+target_scene = "res://scenes/main2.tscn"
+
+[node name="ColorRect" type="TextureRect" parent="." unique_id=986106307]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -271.0
+offset_top = -178.0
+offset_right = 279.0
+offset_bottom = 172.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_upo1j")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1820575331]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -304.0
+offset_top = -130.0
+offset_right = 304.0
+offset_bottom = -35.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/normal_font_size = 21
+bbcode_enabled = true
+text = "oh, what a nice gamer night!"
+horizontal_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=864442529]
+stream = ExtResource("9_upo1j")
+pitch_scale = 0.8
+autoplay = true
+bus = &"Music"
+
+[node name="Timer" type="Timer" parent="." unique_id=1549209290]
+wait_time = 0.025
+autostart = true
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=70207230]
+stream = ExtResource("10_ey1ab")
+autoplay = true
+bus = &"SFX"
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

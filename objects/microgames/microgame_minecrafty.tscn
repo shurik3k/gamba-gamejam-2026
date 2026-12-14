@@ -1,0 +1,323 @@
+[gd_scene format=3 uid="uid://djky55j6ele2l"]
+
+[ext_resource type="Texture2D" uid="uid://cnh1eoxjro8vo" path="res://sprites/microgames/minecraft/gmg26_minecraft_grass.png" id="1_2hlof"]
+[ext_resource type="Script" uid="uid://b5vwm08jul2sj" path="res://scripts/microgames/microgame_minecraft.gd" id="1_4ibum"]
+[ext_resource type="Shader" uid="uid://cmmgsxxfxyhov" path="res://shaders/invert.gdshader" id="2_xr8o1"]
+[ext_resource type="Script" uid="uid://4aebgivsbk3o" path="res://scripts/music_speed_sync.gd" id="4_4ibum"]
+[ext_resource type="Texture2D" uid="uid://c3kgbtrp3jjlb" path="res://sprites/microgames/minecraft/gmg26_minecraft_slot_pickaxe.png" id="4_4jab0"]
+[ext_resource type="Texture2D" uid="uid://ccf38hg0v6c6n" path="res://sprites/microgames/minecraft/gmg26_minecraft_ore.png" id="4_nvv1m"]
+[ext_resource type="Texture2D" uid="uid://df4wlqw56e3jf" path="res://sprites/microgames/minecraft/gmg26_minecraft_slot.png" id="5_rmdqm"]
+[ext_resource type="Texture2D" uid="uid://v17pr466ijl6" path="res://sprites/microgames/minecraft/gmg26_minecraft_heart.png" id="6_cu4mf"]
+[ext_resource type="AudioStream" uid="uid://cfi5bllcyfme5" path="res://music/microgames/microgame_mihcraft.ogg" id="8_4jab0"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4ibum"]
+sky_top_color = Color(0.54014444, 0.8190329, 0.9867144, 1)
+sky_horizon_color = Color(0.4389514, 0.587027, 0.9398589, 1)
+sky_curve = 0.24367552
+ground_bottom_color = Color(0.3540165, 0.51443, 0.9113855, 1)
+ground_horizon_color = Color(0.4392157, 0.5882353, 0.9411765, 1)
+ground_curve = 0.11313742
+sun_angle_max = 16.89
+sun_curve = 0.19792564
+
+[sub_resource type="Sky" id="Sky_7ips3"]
+sky_material = SubResource("ProceduralSkyMaterial_4ibum")
+
+[sub_resource type="Environment" id="Environment_2hlof"]
+background_mode = 2
+sky = SubResource("Sky_7ips3")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4ibum"]
+albedo_texture = ExtResource("1_2hlof")
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h16pq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rf2x0"]
+shader = ExtResource("2_xr8o1")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dhw75"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h16pq"]
+albedo_texture = ExtResource("4_nvv1m")
+uv1_scale = Vector3(3, 2, 2.5)
+texture_filter = 0
+stencil_flags = 2
+stencil_color = Color(0.41960785, 0.7882353, 0.42352942, 1)
+stencil_outline_thickness = 0.1
+
+[sub_resource type="BoxMesh" id="BoxMesh_rf2x0"]
+material = SubResource("StandardMaterial3D_h16pq")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2hlof"]
+albedo_texture = ExtResource("4_nvv1m")
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_rf2x0"]
+material = SubResource("StandardMaterial3D_2hlof")
+size = Vector2(0.2, 0.2)
+
+[node name="Node3D" type="Node3D" unique_id=429940557]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2093028985]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2128227677]
+environment = SubResource("Environment_2hlof")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1838406310]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1623084372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9)
+size = Vector3(10, 1, 28)
+material = SubResource("StandardMaterial3D_4ibum")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=846795055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0.5, -7.5)
+size = Vector3(15, 2, 37)
+material = SubResource("StandardMaterial3D_4ibum")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1924574404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.5, -10.5)
+size = Vector3(10, 2, 31)
+material = SubResource("StandardMaterial3D_4ibum")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1675132202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 2, 1.5)
+size = Vector3(10, 1, 17)
+material = SubResource("StandardMaterial3D_4ibum")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2104601233]
+transform = Transform3D(2.9802322e-08, 0, -1, 0, 1, 0, 1, 0, 2.9802322e-08, 0, 1, 6.5)
+size = Vector3(10, 1, 17)
+material = SubResource("StandardMaterial3D_4ibum")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1252666040]
+transform = Transform3D(2.9802322e-08, 0, -1, 0, 1, 0, 1, 0, 2.9802322e-08, 2.5, 2, 6.5)
+size = Vector3(10, 1, 24)
+material = SubResource("StandardMaterial3D_4ibum")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1946136668]
+transform = Transform3D(2.9802322e-08, 0, -1, 0, 1, 0, 1, 0, 2.9802322e-08, -6, 3, 6.5)
+size = Vector3(10, 1, 17)
+material = SubResource("StandardMaterial3D_4ibum")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1598223673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 3, 0.5)
+size = Vector3(10, 1, 15)
+material = SubResource("StandardMaterial3D_4ibum")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1646971286]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14.637845, 2, -14.21722)
+size = Vector3(10, 1, 17)
+material = SubResource("StandardMaterial3D_4ibum")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="CSGCombiner3D" unique_id=135194001]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -13.637845, 3, -16.21722)
+size = Vector3(10, 1, 15)
+material = SubResource("StandardMaterial3D_4ibum")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=288462787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2, -20)
+size = Vector3(10, 1, 10)
+material = SubResource("StandardMaterial3D_4ibum")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D" unique_id=52668141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1, -18)
+size = Vector3(10, 1, 10)
+material = SubResource("StandardMaterial3D_4ibum")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1286097282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+script = ExtResource("1_4ibum")
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D" unique_id=1097932417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="CharacterBody3D/Camera3D" unique_id=1759060847]
+target_position = Vector3(0, 0, -3.5)
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1279638133]
+shape = SubResource("CapsuleShape3D_h16pq")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=143477935]
+
+[node name="ColorRect2" type="ColorRect" parent="CanvasLayer" unique_id=458884844]
+material = SubResource("ShaderMaterial_rf2x0")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1.5
+offset_top = -9.0
+offset_right = 1.5
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/ColorRect2" unique_id=476102775]
+material = SubResource("ShaderMaterial_rf2x0")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -9.5
+offset_top = -1.5
+offset_right = 9.5
+offset_bottom = 1.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="HBoxContainer" parent="CanvasLayer" unique_id=282878145]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -283.0
+offset_top = -57.0
+offset_right = 283.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/ColorRect" unique_id=1649564051]
+layout_mode = 2
+texture = ExtResource("4_4jab0")
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/ColorRect" unique_id=1462976422]
+layout_mode = 2
+texture = ExtResource("5_rmdqm")
+
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/ColorRect" unique_id=1548405767]
+layout_mode = 2
+texture = ExtResource("5_rmdqm")
+
+[node name="TextureRect4" type="TextureRect" parent="CanvasLayer/ColorRect" unique_id=1558172648]
+layout_mode = 2
+texture = ExtResource("5_rmdqm")
+
+[node name="TextureRect5" type="TextureRect" parent="CanvasLayer/ColorRect" unique_id=1667410622]
+layout_mode = 2
+texture = ExtResource("5_rmdqm")
+
+[node name="TextureRect6" type="TextureRect" parent="CanvasLayer/ColorRect" unique_id=1864291490]
+layout_mode = 2
+texture = ExtResource("5_rmdqm")
+
+[node name="TextureRect7" type="TextureRect" parent="CanvasLayer/ColorRect" unique_id=2075294896]
+layout_mode = 2
+texture = ExtResource("5_rmdqm")
+
+[node name="TextureRect8" type="TextureRect" parent="CanvasLayer/ColorRect" unique_id=1197163796]
+layout_mode = 2
+texture = ExtResource("5_rmdqm")
+
+[node name="TextureRect9" type="TextureRect" parent="CanvasLayer/ColorRect" unique_id=683827512]
+layout_mode = 2
+texture = ExtResource("5_rmdqm")
+
+[node name="ColorRect3" type="HBoxContainer" parent="CanvasLayer" unique_id=1723641537]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -283.0
+offset_top = -89.0
+offset_right = 283.0
+offset_bottom = -65.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/ColorRect3" unique_id=911517595]
+layout_mode = 2
+texture = ExtResource("6_cu4mf")
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/ColorRect3" unique_id=653448771]
+layout_mode = 2
+texture = ExtResource("6_cu4mf")
+
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/ColorRect3" unique_id=465121159]
+layout_mode = 2
+texture = ExtResource("6_cu4mf")
+
+[node name="TextureRect4" type="TextureRect" parent="CanvasLayer/ColorRect3" unique_id=1165831867]
+layout_mode = 2
+texture = ExtResource("6_cu4mf")
+
+[node name="TextureRect5" type="TextureRect" parent="CanvasLayer/ColorRect3" unique_id=727316736]
+layout_mode = 2
+texture = ExtResource("6_cu4mf")
+
+[node name="TextureRect6" type="TextureRect" parent="CanvasLayer/ColorRect3" unique_id=658761720]
+layout_mode = 2
+texture = ExtResource("6_cu4mf")
+
+[node name="TextureRect7" type="TextureRect" parent="CanvasLayer/ColorRect3" unique_id=1902613702]
+layout_mode = 2
+texture = ExtResource("6_cu4mf")
+
+[node name="TextureRect8" type="TextureRect" parent="CanvasLayer/ColorRect3" unique_id=1322839877]
+layout_mode = 2
+texture = ExtResource("6_cu4mf")
+
+[node name="TextureRect9" type="TextureRect" parent="CanvasLayer/ColorRect3" unique_id=410488963]
+layout_mode = 2
+texture = ExtResource("6_cu4mf")
+
+[node name="TextureRect10" type="TextureRect" parent="CanvasLayer/ColorRect3" unique_id=1057495116]
+layout_mode = 2
+texture = ExtResource("6_cu4mf")
+
+[node name="Target" type="StaticBody3D" parent="." unique_id=1218853979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -8)
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Target" unique_id=1820741529]
+shape = SubResource("BoxShape3D_dhw75")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Target" unique_id=1963144456]
+mesh = SubResource("BoxMesh_rf2x0")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=446046074]
+stream = ExtResource("8_4jab0")
+autoplay = true
+bus = &"MicrogameMusic"
+parameters/looping = true
+script = ExtResource("4_4ibum")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=464833988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -8)
+emitting = false
+amount = 50
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("QuadMesh_rf2x0")
+emission_shape = 3
+emission_box_extents = Vector3(0.5, 0.5, 0.5)
+direction = Vector3(0, 1, 0)
+initial_velocity_max = 2.0
+
+[node name="CPUParticles3D2" type="CPUParticles3D" parent="." unique_id=856158921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -8)
+emitting = false
+amount = 15
+mesh = SubResource("QuadMesh_rf2x0")
+emission_shape = 3
+emission_box_extents = Vector3(0.5, 0.5, 0.5)
+direction = Vector3(0, 1, 0)
+initial_velocity_max = 2.0

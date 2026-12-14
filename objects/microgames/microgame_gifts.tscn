@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://gf8i08mu3nyy"]
+
+[ext_resource type="Texture2D" uid="uid://b7rebju785q1p" path="res://sprites/microgames/gifts/gmg26_gifts_bg.png" id="1_xe4g3"]
+[ext_resource type="Script" uid="uid://cpwtg52kxmbbq" path="res://scripts/microgames/micogame_gifts.gd" id="2_pj1oe"]
+[ext_resource type="Texture2D" uid="uid://blyouobmefx50" path="res://sprites/microgames/gifts/gmg26_gifts_dude.png" id="2_tmxpr"]
+[ext_resource type="Texture2D" uid="uid://c43qwm833grm4" path="res://sprites/microgames/gifts/gmg26_gifts_gifting_tool.png" id="3_tmxpr"]
+[ext_resource type="Texture2D" uid="uid://b0i7kvvp3rh63" path="res://sprites/microgames/gifts/gmg26_gifts_dude_dead.png" id="4_0616m"]
+[ext_resource type="AudioStream" uid="uid://10t8wqvtglsm" path="res://sounds/gunshot.mp3" id="6_1clss"]
+[ext_resource type="AudioStream" uid="uid://bor03l742kp16" path="res://music/microgames/microgame_gifts.ogg" id="6_pj1oe"]
+[ext_resource type="Script" uid="uid://4aebgivsbk3o" path="res://scripts/music_speed_sync.gd" id="7_5r0sb"]
+[ext_resource type="AudioStream" uid="uid://dkqwro7wludcs" path="res://sounds/Bell.mp3" id="7_cgl3r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rf2x0"]
+size = Vector2(202, 184)
+
+[node name="MicrogameGifts" type="Node2D" unique_id=1542407872]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=919397378]
+texture = ExtResource("1_xe4g3")
+centered = false
+
+[node name="Gifter" type="Area2D" parent="." unique_id=1588647761]
+position = Vector2(528, 520)
+script = ExtResource("2_pj1oe")
+
+[node name="Sprite2D" type="Sprite2D" parent="Gifter" unique_id=345978458]
+texture = ExtResource("2_tmxpr")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Gifter" unique_id=2128867178]
+visible = false
+texture = ExtResource("4_0616m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gifter" unique_id=804611296]
+position = Vector2(-40, 14)
+shape = SubResource("RectangleShape2D_rf2x0")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Gifter" unique_id=103620515]
+position = Vector2(-40, 33)
+texture = ExtResource("3_tmxpr")
+offset = Vector2(178, 40)
+flip_h = true
+
+[node name="Marker2D" type="Marker2D" parent="Gifter/Sprite2D2" unique_id=97347379]
+position = Vector2(292, 4)
+
+[node name="Timer" type="Timer" parent="Gifter" unique_id=2085008745]
+wait_time = 0.2
+autostart = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Gifter" unique_id=1134793069]
+stream = ExtResource("6_1clss")
+volume_db = -12.67
+bus = &"SFX"
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="Gifter" unique_id=1061386537]
+stream = ExtResource("7_cgl3r")
+bus = &"SFX"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=387875574]
+stream = ExtResource("6_pj1oe")
+autoplay = true
+bus = &"MicrogameMusic"
+parameters/looping = true
+script = ExtResource("7_5r0sb")
+
+[connection signal="area_entered" from="Gifter" to="Gifter" method="_on_area_entered"]
+[connection signal="timeout" from="Gifter/Timer" to="Gifter" method="_on_timer_timeout"]

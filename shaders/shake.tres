@@ -1,0 +1,22 @@
+[gd_resource type="VisualShader" format=3 uid="uid://dn34rl5pggqqc"]
+
+[sub_resource type="VisualShaderNodeRandomRange" id="VisualShaderNodeRandomRange_ggrue"]
+
+[sub_resource type="VisualShaderNodeVectorCompose" id="VisualShaderNodeVectorCompose_aprr6"]
+output_port_for_preview = 0
+op_type = 0
+
+[sub_resource type="VisualShaderNodeRandomRange" id="VisualShaderNodeRandomRange_qjvw3"]
+
+[resource]
+mode = 1
+flags/light_only = false
+varyings/random1 = "0,3"
+nodes/vertex/0/position = Vector2(1280, 280)
+nodes/vertex/3/node = SubResource("VisualShaderNodeRandomRange_ggrue")
+nodes/vertex/3/position = Vector2(360, 220)
+nodes/vertex/5/node = SubResource("VisualShaderNodeVectorCompose_aprr6")
+nodes/vertex/5/position = Vector2(860, 340)
+nodes/vertex/6/node = SubResource("VisualShaderNodeRandomRange_qjvw3")
+nodes/vertex/6/position = Vector2(400, 440)
+nodes/vertex/connections = PackedInt32Array(3, 0, 5, 0, 6, 0, 5, 1, 5, 0, 0, 0)

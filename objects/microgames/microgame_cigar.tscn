@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://q242ggsuaubm"]
+
+[ext_resource type="Texture2D" uid="uid://kxdpehdleeuf" path="res://sprites/microgames/cigar/gmg26_cigar_bg.png" id="1_2ia44"]
+[ext_resource type="Script" uid="uid://r4b0fehr4xrg" path="res://scripts/microgames/microgame_cigar.gd" id="1_083kp"]
+[ext_resource type="Texture2D" uid="uid://cgutwdeq3bl8x" path="res://sprites/microgames/cigar/gmg26_cigar_lighter.png" id="2_uviau"]
+[ext_resource type="Texture2D" uid="uid://celkwaw1p1ksu" path="res://sprites/microgames/cigar/gmg26_cigar_nerd.png" id="2_ypvtd"]
+[ext_resource type="Texture2D" uid="uid://dqynlwyouqfcd" path="res://sprites/microgames/cigar/gmg26_cigar_nerd_smoke.png" id="3_083kp"]
+[ext_resource type="Texture2D" uid="uid://cyjy17gpfo6s5" path="res://sprites/microgames/cigar/gmg26_cigar_lighter_spark.png" id="3_ypvtd"]
+[ext_resource type="Script" uid="uid://4aebgivsbk3o" path="res://scripts/music_speed_sync.gd" id="5_qt8s0"]
+[ext_resource type="AudioStream" uid="uid://v56gihvhgxnc" path="res://music/microgames/microgame_cigar.ogg" id="7_lb2d6"]
+[ext_resource type="AudioStream" uid="uid://bpwalcq1wgq42" path="res://sounds/lighter2.mp3" id="8_5gbj1"]
+[ext_resource type="AudioStream" uid="uid://n4os13prv8gn" path="res://sounds/lighter.mp3" id="8_w7p0i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h16pq"]
+size = Vector2(117, 136)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rf2x0"]
+size = Vector2(90, 55.5)
+
+[node name="Node2D" type="Node2D" unique_id=1390364756]
+script = ExtResource("1_083kp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=849818076]
+texture = ExtResource("1_2ia44")
+centered = false
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=598328222]
+position = Vector2(359, 138)
+texture = ExtResource("2_ypvtd")
+centered = false
+
+[node name="Sprite2D3" type="Sprite2D" parent="Sprite2D2" unique_id=1138037140]
+visible = false
+position = Vector2(-28, -102)
+texture = ExtResource("3_083kp")
+centered = false
+
+[node name="Area2D" type="Area2D" parent="Sprite2D2" unique_id=1024103199]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D2/Area2D" unique_id=920282842]
+position = Vector2(41, 257)
+shape = SubResource("RectangleShape2D_h16pq")
+
+[node name="Lighter" type="Area2D" parent="." unique_id=631024200]
+position = Vector2(209, 544)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lighter" unique_id=1186244745]
+position = Vector2(34, -85.25)
+shape = SubResource("RectangleShape2D_rf2x0")
+disabled = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="Lighter" unique_id=1742948963]
+texture = ExtResource("2_uviau")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Lighter" unique_id=303063484]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(26, -102)
+texture = ExtResource("3_ypvtd")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1086208613]
+stream = ExtResource("7_lb2d6")
+autoplay = true
+bus = &"MicrogameMusic"
+script = ExtResource("5_qt8s0")
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=960324706]
+stream = ExtResource("8_w7p0i")
+bus = &"SFX"
+
+[node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="." unique_id=317237170]
+stream = ExtResource("8_5gbj1")
+bus = &"SFX"
+
+[connection signal="area_entered" from="Sprite2D2/Area2D" to="." method="_on_area_2d_area_entered"]

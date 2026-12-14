@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://bxylq8db7yklf"]
+
+[ext_resource type="Script" uid="uid://dhu34vi6daw2q" path="res://scripts/microgames/microgame_grass.gd" id="1_uyxuv"]
+[ext_resource type="Texture2D" uid="uid://cllvtrndo0o4b" path="res://sprites/microgames/grass/gmg26_grass_bg.png" id="1_yvw6p"]
+[ext_resource type="Texture2D" uid="uid://c4ekb36uwvomj" path="res://sprites/microgames/grass/gmg26_grass_hand.png" id="2_uyxuv"]
+[ext_resource type="FontFile" uid="uid://dvf7nn8in5a52" path="res://sprites/microgames/grass/gmg26_grass_font.png" id="4_kkdgu"]
+[ext_resource type="AudioStream" uid="uid://bc3p67yqhjs8l" path="res://music/PLACEHOLDERS/PilotRedSun - Grinch's Ultimatum OST (edit) - a rock.mp3" id="5_e71te"]
+[ext_resource type="Script" uid="uid://4aebgivsbk3o" path="res://scripts/music_speed_sync.gd" id="6_78dfw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kkdgu"]
+atlas = ExtResource("2_uyxuv")
+region = Rect2(0, 0, 422, 431)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1lpd"]
+atlas = ExtResource("2_uyxuv")
+region = Rect2(422, 0, 422, 431)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e71te"]
+atlas = ExtResource("2_uyxuv")
+region = Rect2(844, 0, 422, 431)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_78dfw"]
+atlas = ExtResource("2_uyxuv")
+region = Rect2(1266, 0, 422, 431)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rf2x0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kkdgu")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kkdgu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1lpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e71te")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_78dfw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kkdgu")
+}],
+"loop": 0,
+"name": &"touch",
+"speed": 20.0
+}]
+
+[node name="MicrogameGrass" type="Node2D" unique_id=1209728154]
+script = ExtResource("1_uyxuv")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=307025443]
+offset_right = 1132.0
+offset_bottom = 755.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2113105026]
+position = Vector2(41, 62)
+texture = ExtResource("1_yvw6p")
+centered = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1090418440]
+position = Vector2(727, 475)
+sprite_frames = SubResource("SpriteFrames_rf2x0")
+animation = &"touch"
+autoplay = "idle"
+frame = 4
+frame_progress = 1.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=939758967]
+offset_left = -30.0
+offset_top = 233.0
+offset_right = 223.0
+offset_bottom = 320.0
+theme_override_fonts/normal_font = ExtResource("4_kkdgu")
+theme_override_font_sizes/normal_font_size = 61
+bbcode_enabled = true
+text = "[shake]0%"
+horizontal_alignment = 2
+
+[node name="Button" type="Button" parent="." unique_id=983055725]
+offset_left = 195.0
+offset_top = 85.0
+offset_right = 922.0
+offset_bottom = 537.0
+action_mode = 0
+flat = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2006192031]
+stream = ExtResource("5_e71te")
+bus = &"MicrogameMusic"
+script = ExtResource("6_78dfw")
+
+[connection signal="button_down" from="Button" to="." method="_on_button_button_down"]

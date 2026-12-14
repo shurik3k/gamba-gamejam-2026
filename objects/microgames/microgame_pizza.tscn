@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://byui10wrbht64"]
+
+[ext_resource type="Script" uid="uid://blbpp0v5wv11b" path="res://scripts/microgames/microgame_pizza.gd" id="1_8thh1"]
+[ext_resource type="Texture2D" uid="uid://ci3555bs7aphy" path="res://sprites/microgames/pizza/gmg26_pizza_bg.png" id="1_upsy7"]
+[ext_resource type="Texture2D" uid="uid://bq25tmxhp5jp4" path="res://sprites/microgames/pizza/gmg26_pizza_topping1.png" id="2_8thh1"]
+[ext_resource type="Script" uid="uid://dd7lsig6ib7ap" path="res://scripts/microgames/microgame_pizza_topping.gd" id="3_pes5n"]
+[ext_resource type="FontFile" uid="uid://dil30q5u4wywe" path="res://sprites/microgames/gmg26_code_font.png" id="4_d25n2"]
+[ext_resource type="Texture2D" uid="uid://ybnalqri6rte" path="res://sprites/microgames/pizza/gmg26_pizza_topping2.png" id="6_rgglh"]
+[ext_resource type="Texture2D" uid="uid://onhh8bky0woj" path="res://sprites/microgames/pizza/gmg26_pizza_topping3.png" id="7_kya6w"]
+[ext_resource type="Texture2D" uid="uid://8dulyct0dew2" path="res://sprites/microgames/pizza/gmg26_pizza_topping4.png" id="8_rtaq4"]
+[ext_resource type="AudioStream" uid="uid://b6o2rmb0gcb4p" path="res://music/microgames/elevator.ogg" id="9_8aitb"]
+[ext_resource type="Script" uid="uid://4aebgivsbk3o" path="res://scripts/music_speed_sync.gd" id="10_7cn76"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rf2x0"]
+radius = 258.06976
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rf2x0"]
+size = Vector2(90, 90)
+
+[node name="Node2D" type="Node2D" unique_id=2037236106]
+script = ExtResource("1_8thh1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1104536831]
+texture = ExtResource("1_upsy7")
+centered = false
+
+[node name="Pizza" type="Area2D" parent="." unique_id=1911456304]
+position = Vector2(732, 346)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pizza" unique_id=2018777678]
+shape = SubResource("CircleShape2D_rf2x0")
+
+[node name="Control" type="Control" parent="." unique_id=374858526]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Control" unique_id=2034515278]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 29.0
+offset_right = 101.0
+offset_bottom = 66.0
+theme_override_fonts/font = ExtResource("4_d25n2")
+theme_override_font_sizes/font_size = 37
+text = "0"
+
+[node name="Label2" type="Label" parent="Control" unique_id=1962635546]
+layout_mode = 0
+offset_left = 196.0
+offset_top = 24.0
+offset_right = 236.0
+offset_bottom = 61.0
+theme_override_fonts/font = ExtResource("4_d25n2")
+theme_override_font_sizes/font_size = 37
+text = "0"
+
+[node name="Label3" type="Label" parent="Control" unique_id=1012322022]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 83.0
+offset_right = 103.0
+offset_bottom = 120.0
+theme_override_fonts/font = ExtResource("4_d25n2")
+theme_override_font_sizes/font_size = 37
+text = "0"
+
+[node name="Label4" type="Label" parent="Control" unique_id=1334446775]
+layout_mode = 0
+offset_left = 196.0
+offset_top = 77.0
+offset_right = 236.0
+offset_bottom = 114.0
+theme_override_fonts/font = ExtResource("4_d25n2")
+theme_override_font_sizes/font_size = 37
+text = "0"
+
+[node name="Toppins" type="Node2D" parent="." unique_id=1586261732]
+
+[node name="Area2D" type="Area2D" parent="Toppins" unique_id=2058676977]
+position = Vector2(91, 246)
+script = ExtResource("3_pes5n")
+
+[node name="Sprite2D" type="Sprite2D" parent="Toppins/Area2D" unique_id=221520959]
+texture = ExtResource("2_8thh1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Toppins/Area2D" unique_id=1715414476]
+shape = SubResource("RectangleShape2D_rf2x0")
+
+[node name="Area2D5" type="Area2D" parent="Toppins" unique_id=343823552]
+position = Vector2(301, 242)
+script = ExtResource("3_pes5n")
+topping = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Toppins/Area2D5" unique_id=995721382]
+texture = ExtResource("6_rgglh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Toppins/Area2D5" unique_id=1387282831]
+shape = SubResource("RectangleShape2D_rf2x0")
+
+[node name="Area2D12" type="Area2D" parent="Toppins" unique_id=1292605941]
+position = Vector2(101, 439)
+script = ExtResource("3_pes5n")
+topping = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Toppins/Area2D12" unique_id=623849126]
+texture = ExtResource("7_kya6w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Toppins/Area2D12" unique_id=2059801257]
+shape = SubResource("RectangleShape2D_rf2x0")
+
+[node name="Area2D13" type="Area2D" parent="Toppins" unique_id=959722543]
+position = Vector2(301, 439)
+script = ExtResource("3_pes5n")
+topping = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Toppins/Area2D13" unique_id=96152349]
+texture = ExtResource("8_rtaq4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Toppins/Area2D13" unique_id=1855849345]
+shape = SubResource("RectangleShape2D_rf2x0")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=418628988]
+stream = ExtResource("9_8aitb")
+autoplay = true
+bus = &"MicrogameMusic"
+parameters/looping = true
+script = ExtResource("10_7cn76")
